@@ -391,3 +391,14 @@ body {
   box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.12);
 }
 .ms-rosegold { background: linear-gradient(135deg, #f3cdb9 0%, #d9a58f 45%, #b9806b 100%); }
+
+/* Booking flow motion */
+@keyframes booking-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes booking-pop { 0% { transform: scale(0.4); opacity: 0; } 60% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes booking-orb { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-24px,0); } }
+.booking-rise { animation: booking-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.booking-pop { animation: booking-pop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+.booking-orb { animation: booking-orb 9s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .booking-rise, .booking-pop, .booking-orb { animation: none !important; }
+}

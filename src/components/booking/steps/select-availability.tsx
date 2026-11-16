@@ -29,10 +29,11 @@ export function SelectAvailabilityStep() {
 
   return (
     <BookingStepShell
+      kicker="Step 5"
       title="Choose a time"
       onBack={() => dispatch(setStep(3))}
     >
-      <div className="mb-6 flex items-start gap-2.5 rounded-md border border-border bg-muted/40 px-4 py-3">
+      <div className="mb-6 flex items-start gap-2.5 rounded-2xl border border-foreground/10 bg-white/60 px-4 py-3 backdrop-blur">
         <CalendarClock className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
         <Text size="xs" tone="muted">
           Demo availability shown for illustration only — a real deployment would connect to the
@@ -42,9 +43,9 @@ export function SelectAvailabilityStep() {
 
       <div className="flex flex-col gap-6">
         {Array.from(byDate.entries()).map(([dateLabel, daySlots]) => (
-          <div key={dateLabel}>
-            <p className="mb-2.5 text-sm font-medium text-foreground">{dateLabel}</p>
-            <div className="flex flex-wrap gap-2">
+          <div key={dateLabel} className="flex flex-col gap-3 rounded-[1.6rem] border border-foreground/10 bg-white/65 p-5 backdrop-blur sm:flex-row sm:items-center sm:gap-6">
+            <p className="font-display text-2xl leading-tight text-foreground sm:w-44 sm:shrink-0">{dateLabel}</p>
+            <div className="flex flex-wrap gap-2.5">
               {daySlots.map((s) => {
                 const selected = slot?.dateISO === s.dateISO && slot?.time === s.time;
                 return (
@@ -57,11 +58,11 @@ export function SelectAvailabilityStep() {
                       dispatch(setStep(5));
                     }}
                     className={cn(
-                      "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
+                      "rounded-full border px-5 py-2.5 text-sm font-medium transition-all hover:-translate-y-0.5",
                       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                       selected
-                        ? "border-accent bg-accent text-accent-foreground"
-                        : "border-border text-foreground hover:border-foreground/30"
+                        ? "border-accent bg-accent text-accent-foreground shadow-[0_12px_28px_-12px_var(--accent)]"
+                        : "border-foreground/15 bg-white text-foreground hover:border-accent"
                     )}
                   >
                     {s.time}

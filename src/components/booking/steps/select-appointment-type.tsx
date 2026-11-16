@@ -1,5 +1,6 @@
 "use client";
 
+import { ClipboardCheck, RotateCcw, Video } from "lucide-react";
 import { BookingStepShell } from "@/components/booking/booking-step-shell";
 import { OptionList } from "@/components/booking/option-list";
 import { useAppDispatch, useAppSelector } from "@/lib/store/hooks";
@@ -20,16 +21,19 @@ export function SelectAppointmentTypeStep() {
 
   const options = [
     {
+      icon: ClipboardCheck,
       id: terminology.appointmentTypeLabel,
       title: terminology.appointmentTypeLabel,
       description: "The standard visit for this service.",
     },
     {
+      icon: RotateCcw,
       id: "Follow-up",
       title: "Follow-up",
       description: "For an existing, ongoing course of care.",
     },
     {
+      icon: Video,
       id: "Virtual Consultation",
       title: "Virtual Consultation",
       description: "A video call — useful for an initial discussion before an in-person visit.",
@@ -38,6 +42,7 @@ export function SelectAppointmentTypeStep() {
 
   return (
     <BookingStepShell
+      kicker="Step 2"
       title="What kind of visit?"
       description="This helps us set aside the right amount of time."
       onBack={() => dispatch(setStep(0))}
@@ -48,7 +53,14 @@ export function SelectAppointmentTypeStep() {
           dispatch(setAppointmentType(id));
           dispatch(setStep(2));
         }}
-        options={options}
+        options={options.map(({ icon: Icon, ...o }) => ({
+          ...o,
+          leading: (
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-accent-soft text-accent-soft-foreground">
+              <Icon className="size-5" aria-hidden="true" />
+            </span>
+          ),
+        }))}
       />
     </BookingStepShell>
   );

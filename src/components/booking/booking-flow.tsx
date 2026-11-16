@@ -3,7 +3,9 @@
 import { useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 
-import { Container } from "@/components/ui/container";
+import { cn } from "@/lib/utils";
+import { BookingSummary, BookingSummaryCompact } from "@/components/booking/booking-summary";
+import { useBookingTheme } from "@/components/booking/booking-theme";
 import { BookingStepper } from "@/components/booking/booking-stepper";
 import { SelectServiceStep } from "@/components/booking/steps/select-service";
 import { SelectAppointmentTypeStep } from "@/components/booking/steps/select-appointment-type";
@@ -32,6 +34,7 @@ export function BookingFlow() {
   const step = useAppSelector((state) => state.booking.step);
   const submitted = useAppSelector((state) => state.booking.submitted);
   const searchParams = useSearchParams();
+  const theme = useBookingTheme();
 
   // Pre-fill from a linking page (service detail's "Book" CTA, a provider
   // profile's CTA) so the person doesn't re-select what they already told
@@ -63,13 +66,35 @@ export function BookingFlow() {
   const StepComponent = STEP_COMPONENTS[step] ?? SelectServiceStep;
 
   return (
-    <Container width="narrow" className="py-14 lg:py-20">
-      {!submitted && (
-        <div className="mb-10">
-          <BookingStepper current={step} />
+    <div className={cn("relative isolate overflow-hidden", theme.scope)} style={{ background: theme.backdrop }}>
+      {/* drifting ambient light */}
+      <div aria-hidden="true" className="booking-orb pointer-events-none absolute -left-24 top-40 -z-10 size-72 rounded-full bg-accent/15 blur-3xl" />
+      <div aria-hidden="true" className="booking-orb pointer-events-none absolute -right-24 bottom-20 -z-10 size-80 rounded-full bg-accent/10 blur-3xl [animation-delay:-4s]" />
+
+      {submitted ? (
+        <StepComponent />
+      ) : (
+        <div className="mx-auto w-full max-w-[1180px] px-5 py-12 sm:px-8 lg:py-16">
+          <header className="mb-10 max-w-2xl">
+            <p className="text-[0.7rem] font-medium uppercase tracking-[0.26em] text-accent">Book with {practice.name}</p>
+            <p className="mt-2 font-display text-lg text-muted-foreground">A few quick choices — about two minutes.</p>
+          </header>
+          <div className="mb-12 max-w-3xl">
+            <BookingStepper current={step} onStepClick={(i) => dispatch(setStep(i))} />
+          </div>
+          <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-14">
+            <div className="min-w-0">
+              <BookingSummaryCompact />
+              <div key={step} className="booking-rise">
+                <StepComponent />
+              </div>
+            </div>
+            <div className="lg:sticky lg:top-28">
+              <BookingSummary />
+            </div>
+          </div>
         </div>
       )}
-      <StepComponent />
-    </Container>
+    </div>
   );
 }

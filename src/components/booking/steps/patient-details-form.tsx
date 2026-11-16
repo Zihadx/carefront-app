@@ -43,8 +43,7 @@ export function PatientDetailsStep() {
   };
 
   return (
-    <BookingStepShell
-      title="Your details"
+    <BookingStepShell kicker="Step 6" title="Your details"
       description="So the care team can reach you to confirm this request."
       onBack={() => dispatch(setStep(4))}
     >

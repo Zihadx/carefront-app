@@ -17,21 +17,34 @@ export function SelectProviderStep() {
     serviceId ? getServiceIdsForProvider(practice.id, p.id).includes(serviceId) : true
   );
 
+  const avatar = (text: string, soft = false) => (
+    <span
+      className={`flex size-12 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${soft ? "bg-accent-soft text-accent-soft-foreground" : "bg-accent text-accent-foreground"}`}
+    >
+      {text}
+    </span>
+  );
+  const initials = (n: string) =>
+    n.replace(/^(Dr\.|Prof\.)\s+/i, "").split(/\s+/).slice(0, 2).map((x) => x[0]).join("");
+
   const options = [
     {
       id: "no-preference",
       title: "No preference",
       description: "Show me the first available appointment.",
+      leading: avatar("✦", true),
     },
     ...eligibleProviders.map((p) => ({
       id: p.id,
       title: p.name,
       description: `${p.title} · ${p.focus}`,
+      leading: avatar(initials(p.name)),
     })),
   ];
 
   return (
     <BookingStepShell
+      kicker="Step 3"
       title={`Choose a ${terminology.navProvidersLabel.toLowerCase().replace(/s$/, "")}`}
       description="Or skip this if you don’t have a preference."
       onBack={() => dispatch(setStep(1))}

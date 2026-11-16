@@ -6,6 +6,12 @@ import { Phone, MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useCurrentPractice } from "@/lib/store/use-current-practice";
 
+const BG = {
+  luma: "radial-gradient(90% 80% at 85% 0%, #1f4f44 0%, #102923 60%, #0b1c18 100%)",
+  motion: "radial-gradient(90% 80% at 15% 0%, #1d4a58 0%, #0c1c25 62%, #08141b 100%)",
+  maison: "radial-gradient(90% 80% at 80% 0%, #4a2a35 0%, #2a1a1e 62%, #1b1013 100%)",
+} as const;
+
 const LEGAL = [
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms of Service", href: "/terms" },
@@ -20,12 +26,8 @@ export function BrandFooter({ brand }: { brand: "luma" | "motion" | "maison" }) 
   return (
     <footer
       data-surface="dark"
-      className={cn(
-        "relative overflow-hidden text-white",
-        luma && "luma bg-[radial-gradient(90%_80%_at_85%_0%,#1f4f44_0%,#102923_60%,#0b1c18_100%)]",
-        brand === "motion" && "mh bg-[radial-gradient(90%_80%_at_15%_0%,#1d4a58_0%,#0c1c25_62%,#08141b_100%)]",
-        brand === "maison" && "maison bg-[radial-gradient(90%_80%_at_80%_0%,#4a2a35_0%,#2a1a1e_62%,#1b1013_100%)]"
-      )}
+      style={{ background: BG[brand] }}
+      className={cn("relative overflow-hidden text-white", brand === "luma" ? "luma" : brand === "motion" ? "mh" : "maison")}
     >
       <div className="mx-auto w-full max-w-[1320px] px-6 py-16 sm:px-8 lg:px-10 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
