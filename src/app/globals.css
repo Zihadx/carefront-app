@@ -13,6 +13,17 @@
 @import "@fontsource/plus-jakarta-sans/600.css";
 @import "@fontsource/plus-jakarta-sans/700.css";
 
+/* Brand-specific families for the Luma and Motion Health flagship pages. */
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource-variable/sora";
+@import "@fontsource-variable/manrope";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/500-italic.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource-variable/jost";
+
 /* ------------------------------------------------------------------ */
 /* CareFront Design Tokens                                             */
 /*                                                                      */
@@ -244,3 +255,139 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Flagship brand scopes — Luma Dental Studio & Motion Health           */
+/* Each scope is fully independent: palette, type, glass, lighting.     */
+/* ------------------------------------------------------------------ */
+.luma {
+  --lu-ivory: #f6f1e8;
+  --lu-emerald: #173d35;
+  --lu-gold: #c6a675;
+  --lu-sage: #c6d1bd;
+  --lu-porcelain: #ffffff;
+  --lu-forest: #102923;
+  --lu-ink: #14201c;
+  --img-fallback: #173d35;
+  --img-fallback-a: #2c5f52;
+  --font-brand-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-brand-sans: "DM Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: var(--font-brand-display);
+  --font-sans: var(--font-brand-sans);
+  font-family: var(--font-brand-sans);
+  /* inherited design-system tokens re-pointed so shared components match */
+  --background: var(--lu-ivory);
+  --foreground: var(--lu-ink);
+  --muted-foreground: #5b6a63;
+  --border: #ddd5c4;
+  --accent: var(--lu-emerald);
+  --accent-foreground: #fff;
+  --accent-soft: #e4ead9;
+  --accent-soft-foreground: var(--lu-emerald);
+  --ring: var(--lu-gold);
+}
+.mh {
+  --mh-ocean: #102d38;
+  --mh-glacier: #b8dce0;
+  --mh-ivory: #f1f5f3;
+  --mh-teal: #3f7c80;
+  --mh-silver: #d8e3e3;
+  --mh-midnight: #0c1c25;
+  --mh-teal-text: #2c6468; /* AA-safe teal for text on light surfaces */
+  --mh-ink: #0f2430;
+  --img-fallback: #102d38;
+  --img-fallback-a: #2b5b66;
+  --font-brand-display: "Sora Variable", "Manrope Variable", system-ui, sans-serif;
+  --font-brand-sans: "Manrope Variable", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: var(--font-brand-display);
+  --font-sans: var(--font-brand-sans);
+  font-family: var(--font-brand-sans);
+  --background: var(--mh-ivory);
+  --foreground: var(--mh-ink);
+  --muted-foreground: #526771;
+  --border: #cfdcdc;
+  --accent: var(--mh-teal);
+  --accent-foreground: #fff;
+  --accent-soft: #dcebec;
+  --accent-soft-foreground: #1f4a50;
+  --ring: var(--mh-teal);
+}
+.lu-display { font-family: var(--font-brand-display); font-weight: 400; letter-spacing: -0.015em; }
+.mh-display { font-family: var(--font-brand-display); font-weight: 600; letter-spacing: -0.035em; }
+.luma .brand-italic { font-family: var(--font-brand-display); font-style: italic; color: #7a5c24; }
+.luma [data-hero] .brand-italic, .luma [data-surface="dark"] .brand-italic { color: var(--lu-gold); }
+.mh .brand-italic { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: var(--mh-teal-text); letter-spacing: 0; }
+.mh [data-hero] .brand-italic, .mh [data-surface="dark"] .brand-italic { color: var(--mh-glacier); }
+
+.lu-glass {
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.05));
+  border: 1px solid rgb(232 211 170 / 0.28);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.18);
+}
+.mh-glass {
+  background: linear-gradient(135deg, rgb(184 220 224 / 0.16), rgb(184 220 224 / 0.04));
+  border: 1px solid rgb(184 220 224 / 0.22);
+  backdrop-filter: blur(20px) saturate(130%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  box-shadow: 0 28px 70px -28px rgb(0 0 0 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+.lu-arch { border-radius: 999px 999px 28px 28px; }
+.brand-marquee { display: flex; width: max-content; animation: brand-marquee 42s linear infinite; }
+@keyframes brand-marquee { to { transform: translateX(-50%); } }
+@keyframes brand-pulse { 0%,100% { opacity: .55; transform: scale(1);} 50% { opacity: 1; transform: scale(1.15);} }
+@media (prefers-reduced-motion: reduce) { .brand-marquee { animation: none; } }
+.scroll-snap-x { scroll-snap-type: x mandatory; scrollbar-width: none; }
+.scroll-snap-x::-webkit-scrollbar { display: none; }
+.scroll-snap-x > * { scroll-snap-align: start; }
+
+@keyframes mh-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes mh-fade { from { opacity: 0; } to { opacity: 1; } }
+.mh-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: mh-draw 1.4s cubic-bezier(.65,0,.35,1) forwards; }
+.mh-area { opacity: 0; animation: mh-fade 1s .6s ease forwards; }
+
+/* Maison Aesthetics — rose-gold atelier: light, airy, couture */
+.maison {
+  --ms-blush: #f6eee8;
+  --ms-pearl: #efe0d6;
+  --ms-espresso: #2a1a1e;
+  --ms-plum: #4a2a35;
+  --ms-rose: #d9a58f;
+  --ms-rose-text: #8a5442; /* AA-safe rose for text on light surfaces */
+  --ms-ink: #2a1a1e;
+  --img-fallback: #3a2128;
+  --img-fallback-a: #6a4350;
+  --font-brand-display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --font-brand-sans: "Jost Variable", "Manrope Variable", system-ui, sans-serif;
+  --font-display: var(--font-brand-display);
+  --font-sans: var(--font-brand-sans);
+  font-family: var(--font-brand-sans);
+  --background: var(--ms-blush);
+  --foreground: var(--ms-ink);
+  --muted-foreground: #6d5a5e;
+  --border: #e2d2c7;
+  --accent: var(--ms-rose-text);
+  --accent-foreground: #fff;
+  --accent-soft: #f1ddd3;
+  --accent-soft-foreground: var(--ms-plum);
+  --ring: var(--ms-rose);
+}
+.ms-display { font-family: var(--font-brand-display); font-weight: 500; letter-spacing: -0.01em; }
+.maison .brand-italic { font-family: var(--font-brand-display); font-style: italic; font-weight: 500; color: var(--ms-rose-text); }
+.maison [data-surface="dark"] .brand-italic { color: var(--ms-rose); }
+.ms-glass {
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.2));
+  border: 1px solid rgb(255 255 255 / 0.6);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 24px 60px -30px rgb(74 42 53 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.8);
+}
+.ms-glass-dark {
+  background: linear-gradient(135deg, rgb(255 235 225 / 0.14), rgb(255 235 225 / 0.04));
+  border: 1px solid rgb(217 165 143 / 0.3);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+.ms-rosegold { background: linear-gradient(135deg, #f3cdb9 0%, #d9a58f 45%, #b9806b 100%); }
