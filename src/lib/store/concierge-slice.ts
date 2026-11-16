@@ -1,10 +1,37 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 export interface ConciergeAction {
-  type: "navigate" | "quick-reply";
+  type: "navigate" | "quick-reply" | "whatsapp" | "call";
   label: string;
   /** href for "navigate", the re-submitted prompt text for "quick-reply". */
   value: string;
+}
+
+/** A compact rich card (service / provider / location / article) shown under an answer. */
+export interface ConciergeCard {
+  kind: "service" | "provider" | "location" | "article";
+  title: string;
+  subtitle?: string;
+  detail?: string;
+  badge?: string;
+  href: string;
+}
+
+/** Human-handoff offer attached to answers the assistant can't (or shouldn't) fully resolve. */
+export interface ConciergeHandoff {
+  reason: "unanswered" | "clinical" | "requested" | "complex" | "emergency";
+  whatsappUrl: string;
+  whatsappLabel: string;
+  phoneHref: string;
+  phoneLabel: string;
+}
+
+export interface ConciergeMeta {
+  intent?: string;
+  serviceId?: string;
+  locationId?: string;
+  /** Which engine produced the answer. "engine-fallback" = Gemini was tried and failed. */
+  source?: "engine" | "gemini" | "engine-fallback";
 }
 
 export interface ConciergeMessage {
@@ -15,6 +42,9 @@ export interface ConciergeMessage {
   suggestedActions?: ConciergeAction[];
   /** Assistant-only: flags the safety fallback so the UI can offer a human handoff. */
   escalation?: boolean;
+  cards?: ConciergeCard[];
+  handoff?: ConciergeHandoff;
+  meta?: ConciergeMeta;
 }
 
 /**

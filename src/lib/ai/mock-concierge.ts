@@ -28,7 +28,7 @@ export const QUICK_ACTIONS = [
 export const WELCOME_HEADLINE = "How can we help you today?";
 
 let messageCounter = 0;
-function nextId() {
+export function nextId() {
   messageCounter += 1;
   return `msg-${messageCounter}-${Date.now()}`;
 }
@@ -37,7 +37,7 @@ export function userMessage(content: string): ConciergeMessage {
   return { id: nextId(), role: "user", content };
 }
 
-function toActions(response: StructuredResponse, practice: PracticeConfig): ConciergeAction[] | undefined {
+export function toActions(response: StructuredResponse, practice: PracticeConfig): ConciergeAction[] | undefined {
   const actions: ConciergeAction[] = [];
 
   // Up to two recommended services become quick-reply chips — asking about
