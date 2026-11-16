@@ -1,0 +1,246 @@
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+
+/* ------------------------------------------------------------------ */
+/* Fonts — self-hosted (no runtime calls to Google Fonts)              */
+/* ------------------------------------------------------------------ */
+/* Fraunces (soft cut, variable weight): editorial display serif.      */
+@import "@fontsource-variable/fraunces/soft.css";
+@import "@fontsource-variable/fraunces/soft-italic.css";
+/* Plus Jakarta Sans: interface sans for nav, body, forms, dashboards. */
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+
+/* ------------------------------------------------------------------ */
+/* CareFront Design Tokens                                             */
+/*                                                                      */
+/* Palette rationale: warm, editorial, wellness-adjacent — ivory/stone/ */
+/* charcoal base with sage as the signature accent (not the generic     */
+/* AI-default cream+terracotta pairing). Sage is drawn directly from    */
+/* the brief's own supporting palette and suits a calm private-health-  */
+/* care brand better than a food/hospitality clay tone.                 */
+/* ------------------------------------------------------------------ */
+:root {
+  /* --- Base palette (raw values; semantic tokens below reference these) --- */
+  --cf-ivory: #faf6ef;
+  --cf-cream: #f3ede0;
+  --cf-stone: #e8e0d0;
+  --cf-warm-gray: #948c7e;
+  --cf-charcoal: #23201b;
+
+  --cf-sage: #6b7a5e;
+  --cf-sage-deep: #4f5c44;
+  --cf-sage-soft: #e4e9db;
+  --cf-taupe: #a8927b;
+  --cf-champagne: #d9c79e;
+  --cf-sand: #efe3cc;
+
+  --cf-charcoal-950: #1c1916;
+  --cf-charcoal-900: #262119;
+  --cf-charcoal-border: #3a342c;
+
+  --cf-success: #3f6b4a;
+  --cf-warning: #a97728;
+  --cf-danger: #b23b2e;
+  --cf-info: #4c6c7a;
+
+  /* --- Semantic tokens (light surface — the default site-wide theme) --- */
+  --background: var(--cf-ivory);
+  --foreground: var(--cf-charcoal);
+  --muted: var(--cf-stone);
+  --muted-foreground: var(--cf-warm-gray);
+  --surface: #fffdfa;
+  --surface-foreground: var(--cf-charcoal);
+  --border: #e3dcce;
+  --ring: var(--cf-sage);
+
+  --accent: var(--cf-sage);
+  --accent-foreground: #fffdfa;
+  --accent-soft: var(--cf-sage-soft);
+  --accent-soft-foreground: var(--cf-sage-deep);
+
+  --success: var(--cf-success);
+  --success-foreground: #fffdfa;
+  --warning: var(--cf-warning);
+  --warning-foreground: #fffdfa;
+  --danger: var(--cf-danger);
+  --danger-foreground: #fffdfa;
+  --info: var(--cf-info);
+  --info-foreground: #fffdfa;
+
+  /* --- Typography --- */
+  --font-display: "Fraunces Variable", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* --- Radii (restrained — not uniform, varies by role) --- */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+
+  /* --- Shadows (very low-opacity, warm-tinted, used sparingly) --- */
+  --shadow-sm: 0 1px 2px 0 rgb(35 32 27 / 0.05);
+  --shadow-md: 0 4px 16px -4px rgb(35 32 27 / 0.10);
+  --shadow-lg: 0 12px 32px -8px rgb(35 32 27 / 0.16);
+
+  /* --- Motion --- */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+  --duration-deliberate: 600ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* --- Layout --- */
+  --container-max: 1280px;
+  --container-wide: 1440px;
+  --content-measure: 65ch;
+}
+
+/*
+ * Dark-surface scope — an intentional, section-level dark treatment for
+ * navigation, footer, premium feature sections and dashboard emphasis
+ * (per brief §08). This is NOT a user-toggled dark mode: it is applied
+ * deliberately to specific sections via the `.surface-dark` class /
+ * `data-surface="dark"` attribute, never automatically from OS settings.
+ */
+.surface-dark,
+[data-surface="dark"] {
+  --background: var(--cf-charcoal-950);
+  --foreground: var(--cf-ivory);
+  --muted: var(--cf-charcoal-900);
+  --muted-foreground: #b5aa97;
+  --surface: var(--cf-charcoal-900);
+  --surface-foreground: var(--cf-ivory);
+  --border: var(--cf-charcoal-border);
+  --ring: var(--cf-champagne);
+
+  --accent: var(--cf-champagne);
+  --accent-foreground: var(--cf-charcoal-950);
+  --accent-soft: #34301f;
+  --accent-soft-foreground: var(--cf-champagne);
+
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* ------------------------------------------------------------------ */
+/* Tailwind v4 theme mapping — exposes tokens as utilities              */
+/* (bg-background, text-foreground, border-border, bg-accent, ...)      */
+/* ------------------------------------------------------------------ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-foreground: var(--accent-soft-foreground);
+
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+
+  /* Raw palette exposed for cases that need a specific base tone
+     (e.g. section band backgrounds) rather than a semantic role. */
+  --color-ivory: var(--cf-ivory);
+  --color-cream: var(--cf-cream);
+  --color-stone: var(--cf-stone);
+  --color-sand: var(--cf-sand);
+  --color-champagne: var(--cf-champagne);
+  --color-taupe: var(--cf-taupe);
+  --color-charcoal: var(--cf-charcoal);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+
+  --container-max: var(--container-max);
+  --container-wide: var(--container-wide);
+
+  /* Accordion open/close, driven by Radix's content-height CSS var. */
+  --animate-accordion-down: accordion-down var(--duration-base) var(--ease-out);
+  --animate-accordion-up: accordion-up var(--duration-base) var(--ease-out);
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Base styles                                                          */
+/* ------------------------------------------------------------------ */
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 0;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent-soft-foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

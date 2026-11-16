@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CareFront
+
+**AI-Native Digital Front Door for Private Healthcare**
+
+CareFront is a portfolio-grade, production-oriented platform that connects a
+premium patient-facing healthcare website with an AI concierge, smart
+booking, lead qualification, follow-up workflows, a patient portal, and a
+practice analytics dashboard — as one connected product, not a collection of
+pages.
+
+This project is being built through a 30-milestone execution plan. Each
+milestone leaves the project in a clean, runnable state.
+
+## Status
+
+**Current milestone: M19 — Article System** ✅
+
+See `MILESTONES.md` for the full plan and progress log.
+
+## Tech Stack
+
+- [Next.js 16](https://nextjs.org) (App Router, Turbopack)
+- [React 19](https://react.dev)
+- TypeScript
+- [Tailwind CSS 4](https://tailwindcss.com)
+- [Supabase](https://supabase.com) (PostgreSQL, Auth) — wired in later milestones
+- [Redux Toolkit](https://redux-toolkit.js.org) for targeted global state
+- [Zod](https://zod.dev) for validation
+- [React Hook Form](https://react-hook-form.com)
+- [Motion](https://motion.dev) (Framer Motion successor) for animation
+- [Recharts](https://recharts.org) for dashboard charts
+- [Radix UI](https://www.radix-ui.com) primitives for accessible components
+- [Lucide](https://lucide.dev) icons
+- [date-fns](https://date-fns.org)
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
+cp .env.example .env.local   # fill in real values when available
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+src/
+  app/          # Next.js App Router routes
+  components/
+    ui/           # Base design-system primitives (buttons, inputs, cards...)
+    layout/        # Shells, headers, footers
+    navigation/     # Nav-specific components
+    marketing/       # Homepage / marketing sections
+    services/         # Service discovery & detail
+    outcomes/          # Outcomes / before-after / results
+    providers/          # Care team profiles
+    reviews/             # Review system
+    pricing/              # Investment & coverage
+    financing/             # Financing calculator, disclaimers
+    booking/                # Smart booking flow
+    ai/                      # AI Concierge UI
+    resources/                # Care Library / articles
+    patients/                  # Patient portal
+    leads/                      # Lead CRM
+    analytics/                   # Analytics building blocks
+    dashboard/                     # Practice dashboard
+  lib/
+    ai/           # AI knowledge/response architecture
+    auth/          # Auth helpers
+    db/             # Supabase/DB access
+    validation/      # Zod schemas
+    analytics/        # Analytics helpers
+  data/           # Structured demo data (practices, services, leads...)
+  types/          # Shared TypeScript types
+  config/         # Practice/specialty configuration
+```
 
-## Learn More
+## Important Notes
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- All practice, provider, review, and analytics data in this project is
+  **fictional demo content** created for product-demonstration purposes. It
+  must never be presented as real-world claims.
+- This project does not claim HIPAA compliance. Real-world healthcare
+  compliance requires evaluation of infrastructure, vendors, contracts,
+  policies, and operational procedures — code alone cannot satisfy it.
+- Booking availability shown in demos is illustrative only, not live
+  scheduling data.
