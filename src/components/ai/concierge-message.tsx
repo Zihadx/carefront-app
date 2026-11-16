@@ -6,6 +6,7 @@ import { ArrowUpRight, MapPin, Newspaper, Phone, Sparkles, Stethoscope, ThumbsDo
 
 import { cn } from "@/lib/utils";
 import { WhatsAppIcon } from "@/components/ai/whatsapp-icon";
+import { ConciergeCardRail } from "@/components/ai/concierge-card-rail";
 import { buildWhatsAppUrl, getPersona } from "@/config/concierge";
 import { useCurrentPractice } from "@/lib/store/use-current-practice";
 import type { ConciergeAction, ConciergeCard, ConciergeHandoff, ConciergeMessage as Message } from "@/lib/store/concierge-slice";
@@ -52,11 +53,11 @@ export function ConciergeMessageBubble({ message, onQuickReply }: { message: Mes
       </div>
 
       {message.cards && message.cards.length > 0 && (
-        <div className="-mr-4 flex w-full gap-2.5 overflow-x-auto pb-1 pl-[2.375rem] pr-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <ConciergeCardRail label={`${message.cards.length} suggested ${message.cards[0].kind === "service" ? "services" : "options"}`}>
           {message.cards.map((c) => (
             <InfoCard key={`${c.kind}-${c.href}`} card={c} />
           ))}
-        </div>
+        </ConciergeCardRail>
       )}
 
       {message.handoff && <HandoffBlock handoff={message.handoff} hint={persona.replyHint} />}
@@ -144,7 +145,8 @@ function InfoCard({ card }: { card: ConciergeCard }) {
   return (
     <Link
       href={card.href}
-      className="group flex w-[14rem] shrink-0 flex-col rounded-2xl border border-border bg-background p-3.5 transition hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-[0_18px_36px_-24px_var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      draggable={false}
+      className="group flex w-[14rem] shrink-0 select-none flex-col rounded-2xl border border-border bg-background p-3.5 transition hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-[0_18px_36px_-24px_var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <span className="flex items-center justify-between text-[0.65rem] font-medium uppercase tracking-[0.16em] text-accent">
         <span className="inline-flex items-center gap-1.5">
